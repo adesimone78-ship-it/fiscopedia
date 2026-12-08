@@ -3,7 +3,9 @@
  * FiscoPedia.it — assets/tfr.js
  *
  * METODOLOGIA:
- * 1. Ogni anno si accantona una quota pari a RAL lorda annua / 13,5.
+ * 1. Ogni anno si accantona una quota pari a RAL lorda annua / 13,5, meno
+ *    lo 0,50% della retribuzione che il datore versa all'INPS (L. 297/1982):
+ *    in pratica il 6,91% della RAL.
  * 2. Al 31/12 di ogni anno (esclusa la quota dell'anno in corso, che non ha
  *    ancora maturato un anno pieno) il TFR accumulato si rivaluta al tasso
  *    di legge: 1,5% fisso + 75% dell'inflazione ISTAT (indice FOI).
@@ -23,6 +25,8 @@
   'use strict';
 
   const DIVISORE_TFR = 13.5;
+  const CONTRIBUTO_INPS_TFR = 0.005;
+  function quotaTFR(ral) { return ral / DIVISORE_TFR - ral * CONTRIBUTO_INPS_TFR; }
   const RIVALUTAZIONE_FISSA = 0.015;
   const QUOTA_INFLAZIONE_RIVALUTAZIONE = 0.75;
 
@@ -80,7 +84,7 @@
       if (anno > 1) {
         tfrAccumulato = tfrAccumulato * (1 + tassoRivalutazione);
       }
-      const quotaAnno = ralCorrente / DIVISORE_TFR;
+      const quotaAnno = quotaTFR(ralCorrente);
       tfrAccumulato += quotaAnno;
       dettaglioAnni.push({ anno, ral: ralCorrente, quota: quotaAnno, totaleFineAnno: tfrAccumulato });
       ralCorrente = ralCorrente * (1 + crescitaRal);
@@ -88,7 +92,7 @@
 
     // Frazione di anno residua (se anniServizio non è un intero), proporzionale, senza rivalutazione
     if (frazioneUltimoAnno > 0) {
-      const quotaParziale = (ralCorrente / DIVISORE_TFR) * frazioneUltimoAnno;
+      const quotaParziale = quotaTFR(ralCorrente) * frazioneUltimoAnno;
       tfrAccumulato += quotaParziale;
     }
 
