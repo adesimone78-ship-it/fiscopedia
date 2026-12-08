@@ -4,7 +4,7 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
 <title>Stipendio netto 2026: tabella per RAL, regione e professione — FiscoPedia.it</title>
-<meta name="description" content="Tabella degli stipendi netti 2026 da 20.000 a 100.000 € di RAL: netto mensile su 13 e 12 mensilità, quanto resta di un aumento, differenze tra regioni e professioni."/>
+<meta name="description" content="Stipendi netti 2026 da 20.000 a 100.000 € di RAL: netto mensile su 13 e 12 mensilità, come si calcola passo per passo, quanto resta di un aumento e come aumentare il netto con welfare e premi."/>
 <link rel="canonical" href="https://fiscopedia.it/stipendi-netti.html"/>
 <meta property="og:type" content="article"/>
 <meta property="og:title" content="Stipendio netto 2026: tabella per RAL, regione e professione"/>
@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="assets/styles.css"/>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Stipendio netto 2026: tabella per RAL, regione e professione", "url": "https://fiscopedia.it/stipendi-netti.html", "datePublished": "2026-11-05", "dateModified": "2026-11-05", "inLanguage": "it-IT", "publisher": {"@type": "Organization", "name": "FiscoPedia.it", "url": "https://fiscopedia.it/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Stipendio netto 2026: tabella per RAL, regione e professione", "url": "https://fiscopedia.it/stipendi-netti.html", "datePublished": "2026-11-05", "dateModified": "2026-12-08", "inLanguage": "it-IT", "publisher": {"@type": "Organization", "name": "FiscoPedia.it", "url": "https://fiscopedia.it/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quanto è il netto mensile con 30.000 € di RAL?", "acceptedAnswer": {"@type": "Answer", "text": "In Lombardia, nel 2026, circa €1.802 al mese su 13 mensilità (€1.952 su 12), cioè €23.426 netti all'anno, senza familiari a carico."}}, {"@type": "Question", "name": "Perché tra 35.000 e 44.000 € di RAL un aumento rende così poco?", "acceptedAnswer": {"@type": "Answer", "text": "Perché in quella fascia si sommano tre cose: l'IRPEF al 33%, la detrazione per lavoro dipendente che diminuisce e l'ulteriore detrazione del cuneo fiscale (1.000 €) che scende fino a zero quando il reddito arriva a 40.000 €. Di 1.000 € lordi in più ne restano circa 400."}}, {"@type": "Question", "name": "Quanto cambia il netto da una regione all'altra?", "acceptedAnswer": {"@type": "Answer", "text": "Con 30.000 € di RAL la differenza tra la regione più cara e la più conveniente è di circa €621 all'anno; con 100.000 € arriva a circa €1.757. Dipende dall'addizionale regionale; l'addizionale comunale, qui stimata allo 0,8%, può spostare il risultato di qualche decina di euro in più o in meno."}}, {"@type": "Question", "name": "Questi importi valgono anche per la mia busta paga?", "acceptedAnswer": {"@type": "Answer", "text": "Sono una stima per un dipendente a tempo indeterminato senza familiari a carico, bonus o straordinari. Per un calcolo con i tuoi dati (regione, mensilità, contratto) usa il calcolatore in home: usa lo stesso motore di questa tabella."}}]}</script>
   <!-- Google AdSense -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1145255592067202" crossorigin="anonymous"></script>
@@ -75,7 +75,7 @@
       </div>
     </div>
 
-    <h2 style="font-size:22px;margin:36px 0 14px">Quanto resta di un aumento di 1.000 € lordi</h2>
+    <h2 id="aumento" style="font-size:22px;margin:36px 0 14px">Quanto resta di un aumento di 1.000 € lordi</h2>
     <div style="overflow-x:auto">
       <table class="breakdown">
         <thead><tr><th>Partendo da una RAL di</th><th>Netto in più all'anno</th><th>Quota che resta</th></tr></thead>
@@ -127,6 +127,60 @@
       <tbody><tr><td>Junior developer</td><td>€25.000</td><td>€1.568</td><td>€20.388</td></tr><tr><td>Developer (2-5 anni)</td><td>€38.000</td><td>€2.095</td><td>€27.239</td></tr><tr><td>Senior developer</td><td>€55.000</td><td>€2.700</td><td>€35.101</td></tr><tr><td>Tech lead / architect</td><td>€80.000</td><td>€3.651</td><td>€47.468</td></tr></tbody></table></div>
     <p style="color:var(--sub);font-size:15px;margin-top:8px">Le RAL cambiano molto tra consulenza, aziende di prodotto e filiali di gruppi esteri. Molti profili senior lavorano a partita IVA: in quel caso il confronto va fatto con il calcolatore del regime forfettario, non con questa tabella.</p>
 
+    <h2 id="come-si-calcola" style="font-size:22px;margin:44px 0 6px">Come si calcola il netto, passo per passo</h2>
+    <div class="prose" style="margin:12px 0 0">
+      <p>Prendiamo una RAL di 35.000 € in Lombardia, 13 mensilità, senza familiari a carico: sono gli stessi numeri della riga 35.000 € della tabella.</p>
+
+      <h3>1. La RAL e cosa include</h3>
+      <p>La RAL è la somma di tutte le mensilità lorde dell'anno, tredicesima compresa (e quattordicesima, se il contratto la prevede). Non ne fanno parte rimborsi spese, buoni pasto e fringe benefit. Quando un'offerta dice "35.000 € di RAL", la tredicesima è già dentro quella cifra.</p>
+
+      <h3>2. I contributi INPS del lavoratore</h3>
+      <p>Il primo taglio sono i contributi per la pensione: il <strong>9,19%</strong> della retribuzione (5,84% per gli apprendisti). Con 35.000 €: 35.000 × 9,19% = <strong>3.217 €</strong>. Quello che resta è il reddito su cui si calcola l'IRPEF: 35.000 − 3.217 = <strong>31.783 €</strong>.</p>
+
+      <h3>3. L'IRPEF lorda, scaglione per scaglione</h3>
+      <div style="overflow-x:auto;margin:14px 0"><table class="breakdown"><thead><tr><th>Scaglione di reddito</th><th>Aliquota 2026</th><th>Imposta massima nello scaglione</th></tr></thead><tbody><tr><td>Fino a 28.000 €</td><td>23%</td><td>6.440 €</td></tr><tr><td>Da 28.000 a 50.000 €</td><td>33%</td><td>7.260 €</td></tr><tr><td>Oltre 50.000 €</td><td>43%</td><td>—</td></tr></tbody></table></div>
+      <p>Ogni aliquota si applica solo alla parte di reddito che cade in quello scaglione: 28.000 × 23% = 6.440 € più 3.783 × 33% = 1.248 €, in tutto <strong>7.688 €</strong> di IRPEF lorda. Il 33% sul secondo scaglione vale dal 2026 (prima era il 35%): i dettagli sono nella guida all'<a href="blog/irpef-2026.html">IRPEF 2026</a>.</p>
+
+      <h3>4. Detrazione per lavoro dipendente e cuneo fiscale</h3>
+      <div style="overflow-x:auto;margin:14px 0"><table class="breakdown"><thead><tr><th>Reddito</th><th>Detrazione per lavoro dipendente</th></tr></thead><tbody><tr><td>Fino a 15.000 €</td><td>1.955 €</td></tr><tr><td>Da 15.000 a 28.000 €</td><td>1.910 + 1.190 × (28.000 − reddito) / 13.000</td></tr><tr><td>Da 28.000 a 50.000 €</td><td>1.910 × (50.000 − reddito) / 22.000</td></tr><tr><td>Oltre 50.000 €</td><td>0 €</td></tr></tbody></table></div>
+      <p>Tra 25.000 e 35.000 € di reddito la detrazione aumenta di altri 65 €. Con 31.783 €: 1.910 × (50.000 − 31.783) / 22.000 = 1.582 €, più 65 = <strong>1.647 €</strong>.</p>
+      <p>A questa si aggiunge il taglio del cuneo fiscale (legge 207/2024, confermato nel 2026), che funziona in due modi diversi secondo il reddito:</p>
+      <ul>
+        <li><strong>fino a 20.000 €</strong>: una <strong>somma esente</strong> che arriva in busta senza tasse, pari al 7,1% del reddito se non supera 8.500 €, al 5,3% fino a 15.000 € e al 4,8% fino a 20.000 €;</li>
+        <li><strong>tra 20.000 e 40.000 €</strong>: un'<strong>ulteriore detrazione</strong> di 1.000 € fino a 32.000 € di reddito, che poi scende fino a zero a 40.000 €.</li>
+      </ul>
+      <p>Con 31.783 € spetta l'ulteriore detrazione piena. IRPEF netta: 7.688 − 1.647 − 1.000 = circa <strong>5.042 €</strong> (i calcoli sono arrotondati all'euro).</p>
+
+      <h3>5. Le addizionali regionale e comunale</h3>
+      <p>L'addizionale regionale parte dall'1,23% e può arrivare al 3,33%; molte regioni la applicano per scaglioni di reddito. Quella comunale arriva al massimo allo 0,8%. In Lombardia, su 31.783 €, sono <strong>455 €</strong> di regionale (dall'1,23% all'1,72% per scaglioni) e <strong>254 €</strong> di comunale (0,8%). Le aliquote di tutte le regioni sono nella guida all'<a href="blog/addizionale-regionale.html">addizionale regionale 2026</a>.</p>
+
+      <h3>6. Il risultato</h3>
+      <div style="overflow-x:auto;margin:14px 0"><table class="breakdown"><thead><tr><th>Voce</th><th>RAL 35.000 €, Lombardia</th></tr></thead><tbody><tr><td>RAL</td><td>35.000 €</td></tr><tr><td>− Contributi INPS (9,19%)</td><td>− 3.217 €</td></tr><tr><td>− IRPEF netta</td><td>− 5.042 €</td></tr><tr><td>− Addizionale regionale</td><td>− 455 €</td></tr><tr><td>− Addizionale comunale</td><td>− 254 €</td></tr><tr><td><strong>= Netto annuo</strong></td><td><strong>26.032 €</strong></td></tr><tr><td><strong>= Netto al mese (13 mensilità)</strong></td><td><strong>2.002 €</strong></td></tr></tbody></table></div>
+
+      <h3>7. Quanto costi all'azienda e quanto TFR maturi</h3>
+      <p>All'azienda la stessa RAL costa di più: ci sono i contributi INPS a carico del datore (circa il 30%, l'aliquota esatta dipende da settore e dimensioni) e l'accantonamento del TFR. Con 35.000 € di RAL il costo totale è di circa <strong>47.900 €</strong> l'anno. Il TFR che matura per te è di circa 2.418 € l'anno: lo calcoli con il <a href="calcolatore-tfr.html">calcolatore del TFR</a>. Se stai valutando la partita IVA, il confronto con il lavoro dipendente è nella pagina del <a href="forfettario.html#dipendente-o-forfettario">regime forfettario</a>.</p>
+    </div>
+
+    <h2 id="aumentare-netto" style="font-size:22px;margin:44px 0 6px">Come aumentare il netto senza aumentare la RAL</h2>
+    <div class="prose" style="margin:12px 0 0">
+      <p>Una parte della retribuzione può arrivare in forme che pagano meno tasse della RAL, o nessuna. Sono strumenti legali, ma quasi tutti dipendono dall'azienda o dal contratto: conviene conoscerli prima di trattare.</p>
+
+      <h3>Welfare aziendale e fringe benefit</h3>
+      <p>I servizi di welfare (asilo nido, assistenza sanitaria integrativa, trasporti, istruzione dei figli) sono <strong>esenti da tasse e contributi</strong> entro i limiti di legge. Un pacchetto welfare da 3.000 € arriva intero: per avere gli stessi 3.000 € netti con un aumento, a 30.000 € di RAL servirebbero circa 5.900 € lordi in più. Fino al 2027 sono esenti anche i <strong>fringe benefit</strong> (buoni acquisto, rimborsi di bollette, affitto e interessi del mutuo) fino a 1.000 € l'anno, 2.000 € con figli a carico: regole ed esempi nella guida ai <a href="blog/fringe-benefit-2026.html">fringe benefit 2026</a>.</p>
+
+      <h3>Buoni pasto</h3>
+      <p>Dal 2026 i buoni pasto elettronici sono esenti fino a <strong>10 € al giorno</strong> (prima 8 €), quelli cartacei fino a 4 €. Su 220 giorni lavorativi sono 2.200 € esenti: a 30.000 € di RAL, per avere 2.200 € netti in più servirebbe un aumento di circa 4.200 € lordi.</p>
+
+      <h3>Premio di risultato detassato</h3>
+      <p>I premi legati a incrementi di produttività, previsti da un contratto aziendale o territoriale, nel 2026 e nel 2027 pagano un'<strong>imposta sostitutiva dell'1%</strong> invece dell'IRPEF, fino a 5.000 € l'anno, per chi l'anno prima ha avuto redditi da lavoro dipendente fino a 80.000 €. Se il premio viene convertito in welfare può essere del tutto esente.</p>
+
+      <h3>Rimborsi spese e detrazioni in dichiarazione</h3>
+      <p>I rimborsi spese documentati (trasferte, chilometri, pasti fuori sede) non sono reddito e non si tassano: meglio farseli rimborsare che averli "dentro" la RAL. In dichiarazione dei redditi riducono l'IRPEF le spese mediche (19% oltre la franchigia di 129,11 €), gli interessi del mutuo prima casa, le spese di istruzione e i versamenti al fondo pensione, deducibili dal 2026 fino a 5.300 € l'anno.</p>
+
+      <h3>Quando trattare un aumento</h3>
+      <p>Guarda la tabella <a href="#aumento">qui sopra</a> su quanto resta di 1.000 € lordi: tra circa 35.000 e 44.000 € di RAL ne restano meno di 450, quindi in quella fascia welfare e premi detassati valgono proporzionalmente di più. Per confrontare due offerte di lavoro usa il <a href="confronto.html">confronto tra due RAL</a>.</p>
+    </div>
+
     <div class="section-head" style="margin-top:48px">
       <h2>Domande frequenti</h2>
     </div>
@@ -157,7 +211,7 @@
     </details>
 
     <div class="prose" style="margin:32px 0 0">
-      <p>Per approfondire: <a href="blog/come-calcolare-stipendio-netto.html">come si calcola lo stipendio netto</a>, <a href="blog/irpef-2026.html">IRPEF 2026</a>, <a href="blog/conguaglio-fine-anno-2026.html">conguaglio di fine anno</a>.</p>
+      <p>Per approfondire: <a href="blog/irpef-2026.html">IRPEF 2026</a>, <a href="blog/tredicesima-2026-netto.html">tredicesima netta</a>, <a href="blog/conguaglio-fine-anno-2026.html">conguaglio di fine anno</a>.</p>
     </div>
 
     <div style="text-align:center;margin-top:40px">
