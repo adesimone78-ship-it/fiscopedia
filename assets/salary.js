@@ -6,6 +6,8 @@
  *    fino a 50.000; +65 € tra 25.000 e 35.000 (corretto 15/10/2026)
  *  · Cuneo fiscale (L. 207/2024, c. 4-9): somma esente 7,1/5,3/4,8% fino a
  *    20.000; ulteriore detrazione 1.000 € tra 20.000 e 32.000, decrescente a 40.000
+ *  · Trattamento integrativo (DL 3/2020, art. 1): 1.200 € fino a 15.000 € di
+ *    reddito se l'IRPEF lorda supera la detrazione lavoro − 75 € (aggiunto 18/12/2026)
  *  · INPS lavoratore: 9,19% (dipendente) / 5,84% (apprendista)
  *  · INPS datore: 29,53% (dipendente) / 11,50% (apprendista agevolato)
  *  · Addizionale regionale 2026: scaglioni e regole di ogni regione (fonte MEF, verificate 20/10/2026)
@@ -141,6 +143,12 @@
     return 1000 * (40000 - reddito) / 8000;
   }
 
+  // Trattamento integrativo (DL 3/2020, art. 1) — non concorre al reddito.
+  // Tra 15.000 e 28.000 spetta solo con altre detrazioni (familiari, mutuo...): non calcolato
+  function calcTrattamentoIntegrativo(reddito) {
+    return reddito <= 15000 && calcIrpef(reddito) > calcDetrazione(reddito) - 75 ? 1200 : 0;
+  }
+
   // ─── Calcolo principale dipendente ───────────────────────────────────
   function calcSalary(opts) {
     const ral         = Number(opts.ral) || 0;
@@ -164,6 +172,8 @@
     // Somma esente cuneo fiscale: si aggiunge al netto, senza IRPEF né addizionali
     const sommaEsente = calcSommaEsente(imponibileIrpef);
 
+    const trattamentoIntegrativo = calcTrattamentoIntegrativo(imponibileIrpef);
+
     // Le addizionali sono dovute solo se, dopo le detrazioni, resta IRPEF da pagare
     const dovuteAddizionali = irpefNetta > 0;
     const addizionaleRegionale = dovuteAddizionali ? calcAddizionaleRegionale(imponibileIrpef, regione) : 0;
@@ -171,7 +181,7 @@
     const addizionaleComunale = dovuteAddizionali ? imponibileIrpef * 0.008 : 0;
 
     const totaleImposte = irpefNetta + addizionaleRegionale + addizionaleComunale;
-    const nettoAnnuo = lordo - inpsLavoratore - totaleImposte + sommaEsente;
+    const nettoAnnuo = lordo - inpsLavoratore - totaleImposte + sommaEsente + trattamentoIntegrativo;
     const nettoMensile = nettoAnnuo / mensilita;
 
     // Costi azienda
@@ -190,6 +200,7 @@
       detrazioneLavoro: detrazione,
       ulterioreDetrazione,
       sommaEsente,
+      trattamentoIntegrativo,
       irpefNetta,
       addizionaleRegionale,
       addizionaleComunale,
@@ -241,6 +252,7 @@
     calcDetrazione,
     calcSommaEsente,
     calcUlterioreDetrazione,
+    calcTrattamentoIntegrativo,
     ADDIZIONALE_REGIONALE,
     calcAddizionaleRegionale,
     COEFF_FORFETTARI,
