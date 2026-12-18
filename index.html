@@ -173,6 +173,7 @@
             <tr class="negative"><td>− Addizionale regionale</td><td id="b-add">€0</td></tr>
             <tr class="negative"><td>− Addizionale comunale (media)</td><td id="b-com">€0</td></tr>
             <tr id="row-somma" hidden><td>+ Somma esente cuneo fiscale (non tassata)</td><td id="b-somma">€0</td></tr>
+            <tr id="row-tir" hidden><td>+ Trattamento integrativo (ex bonus Renzi)</td><td id="b-tir">€0</td></tr>
             <tr class="total"><td>= Netto annuo</td><td id="b-netto">€0</td></tr>
           </tbody>
         </table>
@@ -236,7 +237,7 @@
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7v10l10 5 10-5V7L12 2z"/><polyline points="2 7 12 12 22 7"/><line x1="12" y1="22" x2="12" y2="12"/></svg>
         </div>
         <h3>− IRPEF a scaglioni</h3>
-        <p>Applichiamo gli scaglioni IRPEF 2026 (23%, 33%, 43%) e sottraiamo la detrazione per lavoro dipendente, che si riduce gradualmente con il reddito, più il taglio del cuneo fiscale: una somma esente fino a 20.000 € di reddito e un'ulteriore detrazione fino a 40.000 €.</p>
+        <p>Applichiamo gli scaglioni IRPEF 2026 (23%, 33%, 43%) e sottraiamo la detrazione per lavoro dipendente, che si riduce gradualmente con il reddito, più il taglio del cuneo fiscale: una somma esente fino a 20.000 € di reddito e un'ulteriore detrazione fino a 40.000 €. Sotto i 15.000 € di reddito aggiungiamo il trattamento integrativo, 1.200 € l'anno.</p>
       </div>
 
       <div class="feature">
@@ -534,7 +535,7 @@
 
 <!-- ─── COOKIE BANNER ──────────────────────────────────────────────── -->
 
-<script src="assets/salary.js?v=20261020"></script>
+<script src="assets/salary.js?v=20261218"></script>
 <script src="assets/site.js"></script>
 <script>
 (() => {
@@ -574,6 +575,8 @@
     document.getElementById("b-com").textContent = "−" + fmt(r.addizionaleComunale);
     document.getElementById("b-somma").textContent = "+" + fmt(r.sommaEsente);
     document.getElementById("row-somma").hidden = !(r.sommaEsente > 0);
+    document.getElementById("b-tir").textContent = "+" + fmt(r.trattamentoIntegrativo);
+    document.getElementById("row-tir").hidden = !(r.trattamentoIntegrativo > 0);
     document.getElementById("b-netto").textContent = fmt(r.nettoAnnuo);
 
     // Slider gradient
